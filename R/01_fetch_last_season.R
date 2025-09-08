@@ -1,0 +1,17 @@
+
+suppressPackageStartupMessages({
+  source("R/00_install.R")
+  source("R/util_week_and_dates.R")
+  source("R/etl_schedule.R")
+  source("R/etl_player_weekly_offense.R")
+  source("R/etl_pbp.R")
+  source("R/build_player_game_core.R")
+})
+dir.create("data", showWarnings = FALSE, recursive = TRUE)
+season <- resolve_last_completed_season()
+message(sprintf("Resolved last completed season: %s", season))
+etl_schedule(season)
+etl_player_weekly_offense(season)
+etl_pbp(season)
+build_player_game_core(season)
+message("Done. Files written to data/.")
